@@ -1,20 +1,25 @@
-const { NxAppWebpackPlugin } = require('@nx/webpack/app-plugin');
 const { join } = require('path');
 
+/**
+ * @type {import('webpack').Configuration}
+ **/
 module.exports = {
+  target: 'node',
+  entry: './src/main.ts',
   output: {
-    path: join(__dirname, 'dist'),
+    path: join(__dirname, '../../dist/apps/auth/src'),
+    filename: 'main.js',
   },
-  plugins: [
-    new NxAppWebpackPlugin({
-      target: 'node',
-      compiler: 'tsc',
-      main: './src/main.ts',
-      tsConfig: './tsconfig.app.json',
-      assets: ["./src/assets"],
-      optimization: false,
-      outputHashing: 'none',
-      generatePackageJson: true,
-    })
-  ],
+  resolve: {
+    extensions: ['.ts', '.js'],
+  },
+  module: {
+    rules: [
+      {
+        test: /\.ts$/,
+        loader: 'ts-loader',
+        exclude: /node_modules/,
+      },
+    ],
+  },
 };

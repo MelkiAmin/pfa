@@ -5,6 +5,9 @@
   "nx": {
     "targets": {
       "build": {
+        "dependsOn": [
+          "generate-types"
+        ],
         "executor": "nx:run-commands",
         "options": {
           "command": "webpack-cli build",
@@ -50,6 +53,18 @@
           "build"
         ],
         "command": "docker build -f apps/auth/Dockerfile . -t org-auth"
+      },
+      "generate-types": {
+        "command": "prisma generate",
+        "options": {
+          "cwd": "apps/auth"
+        }
+      },
+      "migrate-prisma": {
+        "command": "prisma migrate dev",
+        "options": {
+          "cwd": "apps/auth"
+        }
       }
     }
   }

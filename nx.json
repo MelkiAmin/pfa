@@ -14,7 +14,6 @@
     ],
     "sharedGlobals": ["{workspaceRoot}/.github/workflows/ci.yml"]
   },
-  "nxCloudId": "6866a2013b755b0fba05553b",
   "plugins": [
     {
       "plugin": "@nx/js/typescript",
@@ -28,7 +27,8 @@
           "buildDepsName": "build-deps",
           "watchDepsName": "watch-deps"
         }
-      }
+      },
+      "exclude": ["nestjs/*"]
     },
     {
       "plugin": "@nx/webpack/plugin",
@@ -52,6 +52,15 @@
         "targetName": "test"
       },
       "exclude": ["apps/auth-e2e/**/*"]
+    },
+    {
+      "plugin": "@nx/js/typescript",
+      "include": ["nestjs/*"],
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        }
+      }
     }
   ],
   "targetDefaults": {
