@@ -3,6 +3,9 @@
   "include": ["src/**/*.ts"],
   "references": [
     {
+      "path": "../../nestjs"
+    },
+    {
       "path": "./tsconfig.app.json"
     },
     {

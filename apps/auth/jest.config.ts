@@ -9,6 +9,9 @@ const swcJestConfig = JSON.parse(
 swcJestConfig.swcrc = false;
 
 export default {
+  moduleNameMapper: {
+    '^@org/graphql/(.*)$': '<rootDir>/../../../nestjs/src/lib/graphql/$1'
+  },
   displayName: '@org/auth',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',

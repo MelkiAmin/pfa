@@ -1,4 +1,4 @@
-import { AbstractModel } from '@nestjs/common';
+import { AbstractModel } from '@org/graphql/abstract.model'; // chemin corrigé
 import { Field, ID, ObjectType } from '@nestjs/graphql';
 
 @ObjectType()
